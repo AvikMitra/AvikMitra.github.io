@@ -4,8 +4,10 @@ Source for my personal website, published with GitHub Pages at [avikmitra.github
 
 ## Structure
 
-- `index.html`: the whole site, with its styles and scripts in the same file
+- `index.html`: the main page, with its styles and scripts in the same file
+- `demos.html`: the interactive demo from the MSc dissertation; the model replies it shows are stored in the file
 - `img/`: the portrait and the pixel-art avatar
+- `img/demo/`: the figures on the demo page
 - `files/Avik_Mitra_CV.pdf`: the CV linked from the site
 - `.nojekyll`: tells GitHub Pages to serve the files as they are, without a Jekyll build
 
