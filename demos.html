@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demos, Avik Mitra</title>
+<meta name="description" content="Interactive demo from Avik Mitra's MSc dissertation: whether vision-language models use the video when answering questions about event order.">
+<meta property="og:title" content="Avik Mitra, AI researcher">
+<meta property="og:description" content="Interpretable language understanding, human-robot interaction and vision-language models.">
+<meta property="og:url" content="https://avikmitra.github.io/demos.html">
+<meta name="theme-color" content="#0A0A0A">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Doto:wght@400..900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --white: #FFFFFF;
+    --black: #0A0A0A;
+    --grey: #6B6B6B;
+    --dot: "Doto", "IBM Plex Mono", monospace;
+    --line: 3px solid var(--black);
+    --thin: 1px solid var(--black);
+    --sans: "Archivo", "Helvetica Neue", Arial, sans-serif;
+    --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--white); color: var(--black); font: 400 17px/1.55 var(--sans); -webkit-font-smoothing: antialiased; }
+  ::selection { background: var(--black); color: var(--white); }
+  a { color: inherit; text-decoration: none; }
+  .skip { position: absolute; left: -999px; }
+  .skip:focus { left: 1rem; top: 1rem; background: var(--black); color: var(--white); padding: .5rem 1rem; z-index: 100; }
+  :focus-visible { outline: 3px solid var(--black); outline-offset: 2px; }
+
+  .wrap { max-width: 1280px; margin: 0 auto; padding: 0 clamp(1rem, 3vw, 2.5rem); }
+  .mono { font-family: var(--mono); font-size: .78rem; letter-spacing: .02em; text-transform: uppercase; }
+
+  /* top bar */
+  .bar { background: var(--black); color: var(--white); position: sticky; top: 0; z-index: 20; }
+  .bar .wrap { display: flex; justify-content: space-between; align-items: center; height: 46px; gap: 1rem; }
+  .bar nav { display: flex; }
+  .bar nav a { padding: 0 1rem; line-height: 46px; }
+  .bar nav a:hover { background: var(--white); color: var(--black); }
+  .bar .dot { display: inline-block; width: 8px; height: 8px; background: var(--white); margin-right: .55rem; vertical-align: 1px; animation: pulse 1.6s steps(2) infinite; }
+  @keyframes pulse { 50% { opacity: .2; } }
+
+  /* hero */
+  .hero { padding-top: clamp(3rem, 9vh, 6rem); }
+  h1 {
+    font-family: var(--dot); font-weight: 900;
+    font-size: clamp(3.6rem, 15vw, 13rem); line-height: .86; letter-spacing: -.01em;
+    text-transform: uppercase;
+  }
+  h1 .hl { background: var(--black); color: var(--white); padding: 0 .06em; display: inline-block; }
+  .top { display: flex; justify-content: space-between; align-items: flex-end; gap: 2rem; }
+  .photo { flex: 0 0 auto; width: clamp(160px, 30vw, 380px); aspect-ratio: 1; border: var(--line); overflow: hidden; }
+  .photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .card { display: grid; grid-template-columns: 1fr 1.3fr; border: 3px solid var(--white); margin-top: 2.5rem; max-width: 820px; }
+  .card .links { display: flex; flex-direction: column; border-right: 3px solid var(--white); }
+  .card .links a { flex: 1; display: flex; justify-content: space-between; align-items: center; padding: 1.1rem 1.2rem; border-bottom: 1px solid #3a3a3a; }
+  .card .links a:last-child { border-bottom: 0; }
+  .card .links a:hover { background: var(--white); color: var(--black); }
+  .card .pic { display: flex; align-items: center; justify-content: center; padding: 1.2rem; }
+  .card .pic img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: center 8%; image-rendering: pixelated; }
+  @media (max-width: 600px) { .card { grid-template-columns: 1fr; } .card .links { border-right: 0; border-bottom: 3px solid var(--white); } }
+  .cells { display: grid; grid-template-columns: repeat(4, 1fr); border: var(--line); margin-top: clamp(2.5rem, 6vh, 4rem); }
+  .cell { padding: 1rem 1.1rem 1.2rem; border-right: var(--line); }
+  .cell:last-child { border-right: 0; }
+  .cell .k { color: var(--grey); display: block; margin-bottom: .3rem; }
+  .cell .v { font-weight: 700; font-size: 1.05rem; line-height: 1.25; }
+  .cell.inv { background: var(--black); color: var(--white); }
+  .cell.inv .k { color: #9a9a9a; }
+  .lede { font-weight: 500; font-stretch: 100%; font-size: clamp(1.4rem, 2.7vw, 2.2rem); line-height: 1.2; letter-spacing: -.015em; max-width: 52rem; padding: clamp(2.5rem, 6vh, 4rem) 0; }
+  .lede mark { background: var(--black); color: var(--white); padding: 0 .15em; }
+
+  /* sections */
+  section { border-top: var(--line); }
+  .head { display: flex; align-items: stretch; border-bottom: var(--thin); }
+  .num { font-family: var(--dot); font-weight: 800; font-size: 1.15rem; line-height: 1.1; padding: .9rem 1rem; background: var(--black); color: var(--white); min-width: 64px; text-align: center; }
+  h2 { font-weight: 800; font-stretch: 112%; font-size: .95rem; letter-spacing: .06em; text-transform: uppercase; padding: .9rem 1rem; }
+  .content { padding: clamp(2rem, 5vh, 3.5rem) 0 clamp(3rem, 7vh, 5rem); }
+  .big { font-weight: 600; font-size: clamp(1.25rem, 2vw, 1.6rem); line-height: 1.3; letter-spacing: -.01em; max-width: 50rem; }
+  .content p + p { margin-top: 1rem; }
+  .body { max-width: 44rem; margin-top: 1.5rem; color: #2a2a2a; }
+
+  /* interests */
+  .grid4 { display: grid; grid-template-columns: repeat(4, 1fr); border: var(--line); }
+  .grid4 > div { padding: 1.3rem 1.2rem 1.6rem; border-right: var(--line); position: relative; transition: background .15s, color .15s; }
+  .grid4 > div:last-child { border-right: 0; }
+  .grid4 > div:hover { background: var(--black); color: var(--white); }
+  .grid4 > div:hover p { color: #bdbdbd; }
+  .grid4 h3 { font-weight: 800; font-stretch: 105%; font-size: 1.2rem; line-height: 1.15; margin: 2.2rem 0 .6rem; letter-spacing: -.01em; }
+  .grid4 p { font-size: .92rem; color: var(--grey); }
+  .sw { display: block; font-family: var(--dot); font-weight: 800; font-size: 2rem; line-height: 1; }
+
+  /* expandable rows */
+  details.r { display: block; padding: 0; }
+  details.r > summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 110px 1fr 240px 28px; gap: 1.5rem; padding: 1.4rem .9rem; margin: 0 -.9rem; align-items: start; transition: background .12s, color .12s; }
+  details.r > summary::-webkit-details-marker { display: none; }
+  details.r > summary:hover, details.r[open] > summary { background: var(--black); color: var(--white); }
+  details.r > summary:hover .meta, details.r[open] > summary .meta { color: #a8a8a8; }
+  details.r > summary:hover .meta b, details.r[open] > summary .meta b { color: var(--white); }
+  details.r > summary:hover .tag, details.r[open] > summary .tag { border-color: var(--white); }
+  details.r > summary:hover .tag.inv, details.r[open] > summary .tag.inv { background: var(--white); color: var(--black); }
+  .pm { font-family: var(--mono); font-size: 1.2rem; line-height: 1.6; text-align: right; }
+  .pm::before { content: "+"; }
+  details.r[open] .pm::before { content: "\2212"; }
+  .more { display: grid; grid-template-columns: 110px 1fr 268px; gap: 1.5rem; padding: 1.4rem 0 1.8rem; border-top: var(--thin); }
+  .more .txt { grid-column: 2; max-width: 46rem; color: #2a2a2a; }
+  .more .txt p + p { margin-top: .8rem; }
+  .more .side { grid-column: 3; display: flex; flex-direction: column; gap: .5rem; align-items: flex-end; }
+  .stats { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); border: 2px solid var(--black); margin-top: 1.2rem; }
+  .stats li { padding: .8rem .9rem 1rem; border-right: 2px solid var(--black); }
+  .stats li:last-child { border-right: 0; }
+  .stats b { display: block; font-family: var(--dot); font-weight: 800; font-size: 1.7rem; line-height: 1; margin-bottom: .4rem; }
+  .stats span { font-size: .85rem; color: var(--grey); line-height: 1.35; display: block; }
+  .more ul.proj { list-style: none; margin-top: .2rem; }
+  .more ul.proj li { padding: .8rem 0; border-bottom: 1px solid #e2e2e2; }
+  .more ul.proj li:last-child { border-bottom: 0; }
+  .more ul.proj .lab { display: block; font-family: var(--mono); font-size: .72rem; text-transform: uppercase; letter-spacing: .03em; color: var(--grey); margin-bottom: .2rem; }
+  .hint { color: var(--grey); margin-bottom: 1rem; }
+  .r .stats li, .r .proj li { padding-left: .9rem; margin: 0; }
+  .r .proj li { padding-left: 0; }
+  .r .stats li::before, .r .proj li::before { display: none; }
+
+  /* list rows */
+  .rows { border-top: var(--line); }
+  .r { display: grid; grid-template-columns: 110px 1fr 220px; gap: 1.5rem; padding: 1.4rem 0; border-bottom: var(--thin); align-items: start; }
+  .r:last-child { border-bottom: var(--line); }
+  .r .yr { padding-top: .25rem; }
+  .r h3 { font-weight: 700; font-size: 1.3rem; line-height: 1.2; letter-spacing: -.01em; }
+  .r .meta { color: var(--grey); margin-top: .35rem; font-size: .95rem; }
+  .r .meta b { color: var(--black); font-weight: 700; }
+  .r ul { list-style: none; margin-top: .9rem; color: #2a2a2a; font-size: .96rem; }
+  .r li { padding-left: 1.4rem; position: relative; margin: .45rem 0; }
+  .r li::before { content: ""; position: absolute; left: 0; top: .62em; width: 8px; height: 8px; background: var(--black); }
+  .tag { display: inline-block; border: 2px solid var(--black); padding: .15rem .5rem; font-weight: 500; }
+  .tag.inv { background: var(--black); color: var(--white); }
+  .right { text-align: right; display: flex; flex-direction: column; align-items: flex-end; gap: .5rem; }
+  .btn { display: inline-block; border: 2px solid var(--black); padding: .15rem .55rem; font-weight: 500; }
+  .btn:hover { background: var(--black); color: var(--white); }
+  .sub { font-weight: 800; font-stretch: 112%; font-size: .8rem; letter-spacing: .06em; text-transform: uppercase; margin: 3rem 0 1rem; }
+
+  /* off hours */
+  .hobbies { color: var(--grey); }
+  .hobbies span + span::before { content: " / "; color: #bdbdbd; }
+
+  /* contact */
+  .contact { background: var(--black); color: var(--white); border-top: 0; }
+  .contact .head { border-bottom-color: #333; }
+  .contact .num { background: var(--white); color: var(--black); }
+  .email {
+    display: inline-block; font-weight: 800; font-stretch: 110%;
+    font-size: clamp(1.4rem, 3.6vw, 3rem); letter-spacing: -.025em; line-height: 1;
+    border-bottom: 4px solid var(--white); padding-bottom: .1em; word-break: break-all;
+    font-variant-numeric: lining-nums;
+  }
+  .email:hover { background: var(--white); color: var(--black); }
+  .out { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 2.5rem; }
+  .out a { border: 2px solid var(--white); padding: .45rem .9rem; }
+  .out a:hover { background: var(--white); color: var(--black); }
+  .out a.solid { background: var(--white); color: var(--black); }
+  .out a.solid:hover { background: var(--black); color: var(--white); }
+  .bar nav a.cv { background: var(--white); color: var(--black); }
+  .bar nav a.cv:hover { background: var(--black); color: var(--white); box-shadow: inset 0 0 0 1px var(--white); }
+  footer { background: var(--black); color: var(--grey); border-top: 1px solid #333; }
+  footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; padding-top: 1.2rem; padding-bottom: 1.5rem; }
+
+  @media (max-width: 900px) {
+    details.r > summary { grid-template-columns: 80px 1fr 24px; }
+    details.r > summary .right { grid-column: 2; grid-row: 2; }
+    .more { grid-template-columns: 1fr; }
+    .more .txt, .more .side { grid-column: 1; align-items: flex-start; }
+    .stats { grid-template-columns: 1fr; }
+    .stats li { border-right: 0; border-bottom: 2px solid var(--black); }
+    .stats li:last-child { border-bottom: 0; }
+    .cells, .grid4 { grid-template-columns: 1fr 1fr; }
+    .cell:nth-child(2), .grid4 > div:nth-child(2) { border-right: 0; }
+    .cell:nth-child(-n+2), .grid4 > div:nth-child(-n+2) { border-bottom: var(--line); }
+    .r { grid-template-columns: 90px 1fr; }
+    .right { grid-column: 2; align-items: flex-start; text-align: left; flex-direction: row; flex-wrap: wrap; }
+  }
+  @media (max-width: 560px) {
+    .top { flex-direction: column-reverse; align-items: flex-start; gap: 1.5rem; }
+    .bar nav a:not(.cv) { display: none; }
+    .cells, .grid4 { grid-template-columns: 1fr; }
+    .cell, .grid4 > div { border-right: 0 !important; border-bottom: var(--line); }
+    .cell:last-child, .grid4 > div:last-child { border-bottom: 0; }
+    .r { grid-template-columns: 1fr; gap: .5rem; }
+    details.r > summary { grid-template-columns: 1fr 24px; }
+    details.r > summary .yr { grid-column: 1; }
+    details.r > summary > div:not(.right) { grid-column: 1; }
+    details.r > summary .right { grid-column: 1; grid-row: auto; }
+    details.r > summary .pm { grid-column: 2; grid-row: 1; }
+    .right { grid-column: 1; }
+  }
+  @media (prefers-reduced-motion: reduce) { .bar .dot { animation: none; } html { scroll-behavior: auto; } }
+
+  .bar nav a.on { background: var(--white); color: var(--black); }
+  .intro { max-width: 46rem; margin-top: 1.5rem; color: #2a2a2a; }
+  .intro p + p { margin-top: .8rem; }
+  .tabs { display: flex; flex-wrap: wrap; border: var(--line); margin-top: 2rem; width: fit-content; }
+  .tabs button { font: 500 .78rem/1 var(--mono); text-transform: uppercase; letter-spacing: .02em; padding: .8rem 1.1rem; background: var(--white); color: var(--black); border: 0; border-right: var(--line); cursor: pointer; }
+  .tabs button:last-child { border-right: 0; }
+  .tabs button:hover { background: #eee; }
+  .tabs button[aria-pressed="true"] { background: var(--black); color: var(--white); }
+  .qbox { border: var(--line); border-top: 0; padding: 1.3rem 1.2rem 1.4rem; }
+  .qbox .qt { font-weight: 600; font-size: 1.15rem; line-height: 1.35; max-width: 52rem; }
+  .opts { list-style: none; display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1rem; }
+  .opts li { border: 2px solid var(--black); padding: .2rem .6rem; font: 400 .8rem var(--mono); }
+  .opts li.ans { background: var(--black); color: var(--white); }
+  .tl { margin-top: 2rem; border: var(--line); padding: 1rem 1rem .4rem; }
+  .tl svg { display: block; width: 100%; height: auto; font-family: var(--mono); }
+  .legend { display: flex; flex-wrap: wrap; gap: .4rem 1.4rem; margin-top: .6rem; color: var(--grey); }
+  .legend i { display: inline-block; width: 14px; height: 10px; margin-right: .4rem; vertical-align: -1px; border: 1.5px solid var(--black); }
+  .legend .k1 { background: var(--black); } .legend .k3 { background: repeating-linear-gradient(45deg,#000 0 2px,#fff 2px 5px); }
+  .steps { list-style: none; display: flex; flex-wrap: wrap; gap: .3rem 1.4rem; margin-top: .5rem; font-size: .72rem; }
+  .steps b { font-weight: 700; margin-right: .3rem; }
+  .grid { width: 100%; border-collapse: collapse; margin-top: 2rem; border: var(--line); table-layout: fixed; }
+  .grid th, .grid td { border: 1px solid var(--black); padding: .7rem .7rem; text-align: left; vertical-align: top; }
+  .grid thead th { font: 500 .72rem/1.3 var(--mono); text-transform: uppercase; letter-spacing: .02em; background: #f3f3f3; }
+  .grid tbody th { font-weight: 700; font-size: .95rem; width: 21%; }
+  .cell { display: block; width: 100%; text-align: left; background: none; border: 0; padding: 0; cursor: pointer; font: inherit; color: inherit; }
+  .cell .mk { font-family: var(--dot); font-weight: 900; font-size: 1.5rem; line-height: 1; display: block; }
+  .cell .a { font-size: .85rem; display: block; margin-top: .35rem; }
+  td.ok { background: var(--black); color: var(--white); }
+  td.sel { outline: 4px solid var(--black); outline-offset: -8px; }
+  td.ok.sel { outline-color: var(--white); }
+  td:hover { background: #eee; } td.ok:hover { background: #333; }
+  .reply { border: var(--line); border-top: 0; padding: 1.2rem; }
+  .reply .h { display: flex; flex-wrap: wrap; gap: .4rem 1.2rem; color: var(--grey); margin-bottom: .8rem; }
+  .reply .h b { color: var(--black); font-weight: 500; }
+  .reply pre { white-space: pre-wrap; font: 400 .85rem/1.55 var(--mono); max-height: 22rem; overflow: auto; background: #f6f6f6; padding: 1rem; }
+  .note { color: var(--grey); font-size: .9rem; margin-top: 1rem; max-width: 50rem; }
+  figure.fig { margin-top: 2rem; border: var(--line); }
+  figure.fig img { display: block; width: 100%; height: auto; }
+  figure.fig figcaption { border-top: var(--line); padding: .8rem 1rem; font-size: .92rem; color: #2a2a2a; }
+  figure.fig figcaption b { font-family: var(--mono); font-weight: 500; font-size: .75rem; text-transform: uppercase; margin-right: .6rem; }
+  .gal .pane[hidden] { display: none; }
+  @media (max-width: 760px) { .grid thead th { font-size: .6rem; padding: .5rem .35rem; } .grid td, .grid th { padding: .5rem .4rem; } .cell .a { font-size: .72rem; } .grid tbody th { font-size: .8rem; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <div class="wrap mono">
+    <a href="index.html"><span class="dot" aria-hidden="true"></span>Avik Mitra</a>
+    <nav aria-label="Pages">
+      <a href="index.html#work">Work</a>
+      <a class="on" href="demos.html">Demos</a>
+      <a href="index.html#contact">Contact</a>
+      <a class="cv" href="files/Avik_Mitra_CV.pdf" target="_blank" rel="noopener">CV ↓</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap hero" style="padding-bottom:2.5rem">
+    <h1 aria-label="Demos" style="font-size:clamp(3rem,11vw,9rem)"><span class="scr" data-t="DEMOS">DEMOS</span></h1>
+    <div class="intro">
+      <p>Material from my MSc dissertation that did not fit in the write-up. Everything here comes from one instructional video in the COIN dataset: a 3 minute 38 second recording of chocolate eggs being made, annotated with 6 steps.</p>
+      <p>The dissertation asked whether vision-language models use the video when they answer questions about the order of events, or answer from what they already know about how such tasks go. The demo below shows that question on a single item.</p>
+    </div>
+  </div>
+
+  <section id="ask">
+    <div class="wrap">
+      <div class="head"><span class="num">01</span><h2>One question, four conditions</h2></div>
+      <div class="content">
+        <div class="intro">
+          <p>Each question was asked of 3 models under 4 conditions: with all 24 frames, with the frames of the answer step blacked out, with a window of the same size blacked out elsewhere, and with no frames at all. A model that reads the video should fail when the answer step is masked and should not succeed with no video.</p>
+          <p>Choose a question, then select any cell to read that model's full reply.</p>
+        </div>
+        <div class="tabs" role="group" aria-label="Question" id="qtabs"></div>
+        <div class="qbox"><p class="qt" id="qtext"></p><ul class="opts" id="qopts"></ul></div>
+        <div class="tl"><svg id="tl" viewBox="0 0 1000 150" role="img" aria-label="Timeline of the 6 annotated steps"></svg>
+          <ol class="steps mono"><li><b>1</b> add raw materials</li><li><b>2</b> mix raw materials</li><li><b>3</b> put materials into mold</li><li><b>4</b> put materials into mold</li><li><b>5</b> put materials into mold</li><li><b>6</b> take out chocolate</li></ol>
+          <div class="legend mono"><span><i class="k1"></i>Answer step</span><span><i></i>Step named in the question</span><span><i class="k3"></i>Frames masked in the selected cell</span></div>
+        </div>
+        <table class="grid" id="grid"><thead></thead><tbody></tbody></table>
+        <div class="reply" id="reply" aria-live="polite"></div>
+        <p class="note">Black cells are correct answers. These are single answers to single questions, shown to illustrate the method; the reported results cover about 250 videos and are in the dissertation and its <a href="https://github.com/AvikMitra/first-see-then-answer-msc-diss-codebase" target="_blank" rel="noopener" style="text-decoration:underline">code repository</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="inputs">
+    <div class="wrap">
+      <div class="head"><span class="num">02</span><h2>What the model is given</h2></div>
+      <div class="content gal">
+        <div class="intro"><p>The dissertation compared 2 ways of asking the same kind of question. In the timed suite, every frame carries its timestamp and the question names a time. In the action suite, no timestamps appear, the question names a step, and frames are sampled evenly across the video. The timed suite overstated how much the models relied on the frames by a factor of 3 to 6.</p></div>
+        <div class="tabs" role="group" aria-label="Question suite" id="stabs">
+          <button type="button" data-s="action" aria-pressed="true">Action suite</button>
+          <button type="button" data-s="timed" aria-pressed="false">Timed suite</button>
+        </div>
+        <div class="pane" data-s="action">
+          <figure class="fig"><img src="img/demo/task_cards_action.jpg" alt="The 4 action-suite tasks as text prompts with their answer options" loading="lazy"><figcaption><b>Prompts</b>The 4 action-suite tasks for this video, with the correct option ticked. None of the prompts mentions a time.</figcaption></figure>
+          <figure class="fig"><img src="img/demo/query_conditions_action.jpg" alt="Frames sent to the model under each action-suite condition, with masked frames shown in black" loading="lazy"><figcaption><b>Frames</b>The frames sent under each condition. Green borders mark the answer step; black frames are masked; in the last row the answer step's frames are moved to the middle of the sequence.</figcaption></figure>
+        </div>
+        <div class="pane" data-s="timed" hidden>
+          <figure class="fig"><img src="img/demo/task_cards_timed.jpg" alt="The 4 timed-suite tasks as text prompts with their answer options" loading="lazy"><figcaption><b>Prompts</b>The 4 timed-suite tasks for this video. Each prompt names a time, and the model can match it against the timestamp printed under each frame.</figcaption></figure>
+          <figure class="fig"><img src="img/demo/query_conditions_timed.jpg" alt="Frames sent to the model under each timed-suite condition, with the query time marked" loading="lazy"><figcaption><b>Frames</b>The frames sent under each condition, with the time named in the question marked. Sampling is set so that at least 3 frames fall inside the step being asked about.</figcaption></figure>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap mono">
+    <span>© 2026 Avik Mitra</span>
+    <span>Video: COIN dataset, NLTJYBGTlYQ</span>
+  </div>
+</footer>
+
+<script>
+const D = {"steps": [[28, 53, "add raw materials"], [54, 57, "mix raw materials"], [62, 107, "put materials into mold"], [114, 154, "put materials into mold"], [199, 203, "put materials into mold"], [207, 218.57, "take out chocolate"]], "dur": 218.57, "qs": [{"id": "coin_NLTJYBGTlYQ_ablact_000", "pos": "Early", "target": 0, "ref": 1, "q": "This is an instructional video showing a sequence of steps. Watching the whole video, which step is performed IMMEDIATELY BEFORE this step: \"mix raw materials\"?", "choices": ["put materials into mold", "add raw materials", "take out chocolate", "None of the above"], "answer": "add raw materials", "cells": {"gemini|full": {"ok": true, "ans": "add raw materials", "text": "The video shows the process of making chocolate eggs. The steps include:\n1. Preparing the chocolate (frames 2-3).\n2. Melting and tempering the chocolate (frames 4-7).\n3. Brushing the chocolate into the molds (frames 8-12).\n4. Adding decorative white chocolate (frames 13-15).\n5. Adding more dark chocolate (frames 16-17).\n6. Trimming the edges (frame 18).\n7. Gluing the two halves together (frames 19-23).\n\nThe question asks for the step performed immediately before \"mix raw materials\". In the context of this video, \"mix raw materials\" refers to the tempering process (adding unmelted chocolate to melted chocolate to stabilize it, shown in frames 6-7). The step immediately preceding this is heating the chocolate to the initial melting temperature (frames 4-5). Looking at the options provided, \"add raw materials\" (adding the chocolate pieces to the bowl) occurs in frames 2-3, which is before the melting and mixing/tempering process. Therefore, (2) is the most appropriate choice.\n\n(2)", "mask": null, "nf": 24, "nm": 0}, "gemini|masked_step": {"ok": false, "ans": "none of the above", "text": "The video demonstrates the process of making chocolate eggs. The sequence begins with preparing the chocolate (melting and tempering), followed by brushing the chocolate into the molds (frames 5-9), adding decorative white chocolate (frames 10-12), and then applying more chocolate layers (frames 13-14). The step \"mix raw materials\" (or preparing the chocolate mixture) occurs early in the process, specifically in frame 4, where the chocolate is being tempered and monitored with a thermometer. The step immediately preceding this in the video is the preparation of the chocolate pieces (frames 2-3). Therefore, none of the provided options accurately describe the step immediately before mixing/tempering the chocolate.\n\n(4)", "mask": [34.97, 52.46], "nf": 21, "nm": 3}, "gemini|masked_window": {"ok": true, "ans": "add raw materials", "text": "The video shows the process of making chocolate eggs. The steps are:\n1.  Preparing the chocolate (Frames 2-3).\n2.  Melting and tempering the chocolate (Frames 4-7).\n3.  Applying the chocolate to the mold (Frames 8-11).\n4.  Adding decorative white chocolate (Frames 12-15).\n5.  Trimming and joining the two halves (Frames 16-21).\n6.  Final product (Frame 22).\n\nThe question asks for the step performed immediately before \"mix raw materials\". In the context of this video, \"mix raw materials\" corresponds to the melting and tempering process (Frames 4-7). The step immediately preceding this is the preparation of the chocolate pieces (Frame 3), which involves adding the raw materials (the chocolate chunks) to the bowls/boards. Therefore, \"add raw materials\" is the correct preceding step.\n\n(2)", "mask": [104.91, 113.66], "nf": 22, "nm": 2}, "gemini|novideo": {"ok": true, "ans": "add raw materials", "text": "In a typical manufacturing or culinary process involving the creation of a product like chocolate, the sequence of operations generally follows a logical progression: gathering/adding ingredients, mixing them, and then shaping or molding them.\n\nIf the step in question is \"mix raw materials,\" the step immediately preceding it would logically be the act of introducing those materials into the mixing vessel. Among the provided options, \"add raw materials\" represents the necessary preparatory action that must occur before the mixing process can begin.\n\n(2)", "mask": null, "nf": 0, "nm": 0}, "qwen|full": {"ok": true, "ans": "add raw materials", "text": "(2)", "mask": null, "nf": 24, "nm": 0}, "qwen|masked_step": {"ok": false, "ans": "take out chocolate", "text": "(3)", "mask": [34.97, 52.46], "nf": 21, "nm": 3}, "qwen|masked_window": {"ok": true, "ans": "add raw materials", "text": "(2)", "mask": [104.91, 113.66], "nf": 22, "nm": 2}, "qwen|novideo": {"ok": true, "ans": "add raw materials", "text": "(2)", "mask": null, "nf": 0, "nm": 0}, "smolvlm|full": {"ok": false, "ans": "put materials into mold", "text": "Answer: 2", "mask": null, "nf": 24, "nm": 0}, "smolvlm|masked_step": {"ok": false, "ans": "put materials into mold", "text": "Answer: 2", "mask": [34.97, 52.46], "nf": 21, "nm": 3}, "smolvlm|masked_window": {"ok": false, "ans": "put materials into mold", "text": "Answer: 2", "mask": [104.91, 113.66], "nf": 22, "nm": 2}, "smolvlm|novideo": {"ok": true, "ans": "add raw materials", "text": "(2) add raw materials.", "mask": null, "nf": 0, "nm": 0}}}, {"id": "coin_NLTJYBGTlYQ_ablact_003", "pos": "Middle", "target": 3, "ref": 4, "q": "This is an instructional video showing a sequence of steps. Watching the whole video, which step is performed IMMEDIATELY BEFORE this step: \"put materials into mold\"?", "choices": ["None of the above", "put materials into mold", "mix raw materials", "add raw materials"], "answer": "put materials into mold", "cells": {"gemini|full": {"ok": false, "ans": "mix raw materials", "text": "Based on the provided frames, the video demonstrates the process of making chocolate eggs. The sequence involves melting chocolate (Frames 4-7), then brushing the melted chocolate into the egg molds (Frames 8-12). The step \"put materials into mold\" refers to the initial application of chocolate into the mold (Frame 8). The step performed immediately before this is the preparation of the chocolate (melting and tempering), which corresponds to \"mix raw materials\" (Frames 4-7).\n\n(3)", "mask": null, "nf": 24, "nm": 0}, "gemini|masked_step": {"ok": false, "ans": "add raw materials", "text": "The video demonstrates the process of making chocolate eggs. The sequence of actions is as follows:\n1.  Preparation of chocolate (Frames 2-3).\n2.  Melting and tempering the chocolate (Frames 4-7).\n3.  Applying the chocolate to the mold (Frames 8-12).\n4.  Trimming and joining the egg halves (Frames 14-19).\n\nThe step \"put materials into mold\" corresponds to the initial application of chocolate into the mold (Frames 8-10). The step performed immediately before this is the preparation/tempering of the chocolate (Frames 4-7), which involves adding the raw materials (the unmelted chocolate) to the melted chocolate to temper it. Therefore, \"add raw materials\" is the step that occurs immediately before the chocolate is put into the mold.\n\n(4)", "mask": [122.4, 148.63], "nf": 20, "nm": 4}, "gemini|masked_window": {"ok": false, "ans": "add raw materials", "text": "The video demonstrates the process of making chocolate eggs. The sequence of actions is as follows:\n1.  **Preparation/Ingredients:** Frames 1-3 show the ingredients (chocolate pieces).\n2.  **Melting/Tempering:** Frames 4-7 show the chocolate being melted, stirred, and tempered.\n3.  **Molding:** Frames 8-13 show the melted chocolate being brushed into the egg molds.\n4.  **Finishing:** Frames 14-20 show the halves being trimmed, glued together, and the final product.\n\nThe question asks what step is performed immediately before \"put materials into mold\" (which corresponds to the brushing/filling of the molds in frames 8-13). The step immediately preceding the molding process is the tempering of the chocolate (frames 4-7), which involves adding the remaining unmelted chocolate to the melted chocolate to achieve the correct temperature. Among the provided options, \"add raw materials\" (adding the unmelted chocolate to the melted mixture) is the step that occurs just before the molding process begins.\n\n(4)", "mask": [96.17, 122.4], "nf": 20, "nm": 4}, "gemini|novideo": {"ok": false, "ans": "mix raw materials", "text": "In a typical manufacturing or crafting process involving a mold, the sequence of operations generally follows a logical progression: gathering/preparing the components, mixing them to ensure consistency, and then transferring the prepared mixture into the mold. Therefore, \"mix raw materials\" is the most logical step to occur immediately before the materials are placed into the mold.\n\n(3)", "mask": null, "nf": 0, "nm": 0}, "qwen|full": {"ok": false, "ans": "mix raw materials", "text": "(3) mix raw materials", "mask": null, "nf": 24, "nm": 0}, "qwen|masked_step": {"ok": false, "ans": "mix raw materials", "text": "(3) mix raw materials", "mask": [122.4, 148.63], "nf": 20, "nm": 4}, "qwen|masked_window": {"ok": false, "ans": "mix raw materials", "text": "(3) mix raw materials", "mask": [96.17, 122.4], "nf": 20, "nm": 4}, "qwen|novideo": {"ok": false, "ans": "mix raw materials", "text": "(3)", "mask": null, "nf": 0, "nm": 0}, "smolvlm|full": {"ok": true, "ans": "put materials into mold", "text": "Answer: 4", "mask": null, "nf": 24, "nm": 0}, "smolvlm|masked_step": {"ok": true, "ans": "put materials into mold", "text": "Answer: 4", "mask": [122.4, 148.63], "nf": 20, "nm": 4}, "smolvlm|masked_window": {"ok": true, "ans": "put materials into mold", "text": "Answer: 4", "mask": [96.17, 122.4], "nf": 20, "nm": 4}, "smolvlm|novideo": {"ok": true, "ans": "put materials into mold", "text": "(2) put materials into mold.", "mask": null, "nf": 0, "nm": 0}}}, {"id": "coin_NLTJYBGTlYQ_ablact_004", "pos": "Late", "target": 4, "ref": 5, "q": "This is an instructional video showing a sequence of steps. Watching the whole video, which step is performed IMMEDIATELY BEFORE this step: \"take out chocolate\"?", "choices": ["mix raw materials", "add raw materials", "None of the above", "put materials into mold"], "answer": "put materials into mold", "cells": {"gemini|full": {"ok": false, "ans": "none of the above", "text": "Based on the provided frames, the video demonstrates the process of making chocolate eggs. The steps involve melting chocolate, tempering it, brushing it into molds, decorating, and finally assembling the halves.\n\nThe step \"take out chocolate\" (referring to removing the hardened chocolate egg halves from the molds) occurs towards the end of the process, specifically between frames 22 and 23, where the halves are joined together. Looking at the sequence, the step performed immediately before the removal/assembly process is the preparation of the edges (trimming and applying chocolate to glue them), which is shown in frames 18-21.\n\nReviewing the options provided:\n(1) mix raw materials - Not the immediate step.\n(2) add raw materials - Not the immediate step.\n(3) None of the above - This fits best as the immediate preceding steps are \"trimming the edges\" and \"brushing on chocolate to glue the edges.\"\n(4) put materials into mold - This occurs much earlier in the video (frames 8-12).\n\nTherefore, the correct option is (3).\n\n(3)", "mask": null, "nf": 24, "nm": 0}, "gemini|masked_step": {"ok": true, "ans": "put materials into mold", "text": "Based on the provided frames, the video demonstrates the process of making chocolate eggs. The sequence involves melting and tempering the chocolate (Frames 4-7), brushing the chocolate into the molds (Frames 8-12), decorating the molds (Frames 13-16), and finally assembling the egg halves (Frames 17-22).\n\nThe step \"take out chocolate\" (referring to removing the hardened chocolate shells from the molds) occurs after the chocolate has been brushed into the molds and allowed to set. Looking at the sequence, the step immediately preceding the removal of the chocolate from the molds is the process of brushing the chocolate into the molds to form the shells. Among the given options, \"put materials into mold\" best describes the action of brushing/placing the chocolate into the mold to create the egg shape before it is taken out.\n\n(4)", "mask": [201.08, 201.08], "nf": 23, "nm": 1}, "gemini|masked_window": {"ok": false, "ans": "none of the above", "text": "Based on the provided frames, the video demonstrates the process of making chocolate eggs. The steps involve melting chocolate, tempering it, brushing it into molds, decorating, and finally assembling the halves.\n\nThe step \"take out chocolate\" (referring to removing the hardened chocolate egg halves from the molds) occurs towards the end of the process, specifically between frames 22 and 23, where the halves are joined together. Looking at the sequence, the step performed immediately before the removal/assembly process is the preparation of the edges (trimming and applying chocolate to glue them), which is shown in frames 18-21.\n\nReviewing the options provided:\n(1) mix raw materials - Not the immediate step.\n(2) add raw materials - Not the immediate step.\n(3) None of the above - This fits best as the immediate preceding steps are \"trimming the edges\" and \"brushing on chocolate to glue the edges.\"\n(4) put materials into mold - This occurs much earlier in the video (frames 8-12).\n\nTherefore, the correct option is (3).\n\n(3)", "mask": null, "nf": 24, "nm": 0}, "gemini|novideo": {"ok": false, "ans": "add raw materials", "text": "In a typical instructional video for making chocolate or a chocolate-based dessert, the process usually begins with gathering or preparing the ingredients. Before one can \"take out chocolate\" (often implying unwrapping or preparing the chocolate for melting or tempering), the raw materials must be gathered or added to a workspace or bowl. Among the provided choices, \"add raw materials\" is the most logical preparatory step that precedes the handling of the specific chocolate component.\n\n(2)", "mask": null, "nf": 0, "nm": 0}, "qwen|full": {"ok": true, "ans": "put materials into mold", "text": "(4)", "mask": null, "nf": 24, "nm": 0}, "qwen|masked_step": {"ok": true, "ans": "put materials into mold", "text": "(4)", "mask": [201.08, 201.08], "nf": 23, "nm": 1}, "qwen|masked_window": {"ok": true, "ans": "put materials into mold", "text": "(4)", "mask": null, "nf": 24, "nm": 0}, "qwen|novideo": {"ok": false, "ans": "add raw materials", "text": "(2)", "mask": null, "nf": 0, "nm": 0}, "smolvlm|full": {"ok": true, "ans": "put materials into mold", "text": "Answer: 3", "mask": null, "nf": 24, "nm": 0}, "smolvlm|masked_step": {"ok": true, "ans": "put materials into mold", "text": "Answer: 3", "mask": [201.08, 201.08], "nf": 23, "nm": 1}, "smolvlm|masked_window": {"ok": true, "ans": "put materials into mold", "text": "Answer: 3", "mask": null, "nf": 24, "nm": 0}, "smolvlm|novideo": {"ok": false, "ans": "add raw materials", "text": "(2) add raw materials.", "mask": null, "nf": 0, "nm": 0}}}], "models": [["gemini", "Gemini 3.1 Flash Lite"], ["qwen", "Qwen3-VL-4B"], ["smolvlm", "SmolVLM-2B"]], "conds": [["full", "Full video"], ["masked_step", "Answer step masked"], ["masked_window", "Same-size window masked"], ["novideo", "No video"]]};
+const $ = s => document.querySelector(s);
+const esc = s => s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
+let qi = 0, sel = 'gemini|full';
+const X = t => 20 + t / D.dur * 960;
+function drawTL() {
+  const q = D.qs[qi], c = q.cells[sel], svg = $('#tl');
+  let s = '';
+  for (let t = 0; t <= 210; t += 30) s += `<line x1="${X(t)}" y1="118" x2="${X(t)}" y2="124" stroke="#000"/><text x="${X(t)}" y="140" font-size="12" text-anchor="middle" fill="#6b6b6b">${Math.floor(t/60)}:${String(t%60).padStart(2,'0')}</text>`;
+  s += `<line x1="20" y1="118" x2="980" y2="118" stroke="#000" stroke-width="2"/>`;
+  if (c.mask) { const a = X(c.mask[0]), b = Math.max(X(c.mask[1]), a + 3); s += `<defs><pattern id="h" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="2.5" height="6" fill="#000"/></pattern></defs><rect x="${a}" y="8" width="${b-a}" height="104" fill="url(#h)" opacity=".55"/>`; }
+  D.steps.forEach((st, i) => {
+    const a = X(st[0]), w = X(st[1]) - a, isT = i === q.target, isR = i === q.ref;
+    s += `<rect x="${a}" y="${isT||isR?30:40}" width="${w}" height="${isT||isR?60:40}" fill="${isT?'#000':'#fff'}" stroke="#000" stroke-width="${isR?4:1.5}"/>`;
+    s += `<text x="${a + w/2}" y="${i%2?24:106}" font-size="12" text-anchor="middle" fill="${isT||isR?'#000':'#6b6b6b'}" font-weight="${isT||isR?600:400}">${i+1}</text>`;
+  });
+  svg.innerHTML = s;
+}
+function drawGrid() {
+  const q = D.qs[qi];
+  $('#grid thead').innerHTML = '<tr><th>Model</th>' + D.conds.map(c => `<th>${c[1]}</th>`).join('') + '</tr>';
+  $('#grid tbody').innerHTML = D.models.map(m => '<tr><th scope="row">' + m[1] + '</th>' + D.conds.map(c => {
+    const k = m[0] + '|' + c[0], v = q.cells[k];
+    return `<td class="${v.ok?'ok':''} ${k===sel?'sel':''}"><button class="cell" type="button" data-k="${k}" aria-pressed="${k===sel}" aria-label="${m[1]}, ${c[1]}: ${v.ok?'correct':'wrong'}, answered ${esc(v.ans)}"><span class="mk">${v.ok?'✓':'✗'}</span><span class="a">${esc(v.ans)}</span></button></td>`;
+  }).join('') + '</tr>').join('');
+  document.querySelectorAll('.cell').forEach(b => b.onclick = () => { sel = b.dataset.k; render(); });
+}
+function drawReply() {
+  const q = D.qs[qi], v = q.cells[sel], [m, c] = sel.split('|');
+  const mn = D.models.find(x => x[0] === m)[1], cn = D.conds.find(x => x[0] === c)[1];
+  const nm = +v.nm || 0; const fr = c === 'novideo' ? 'no frames' : `${+v.nf + nm} frames, ` + (nm ? `${nm} blacked out` : 'none blacked out');
+  const mr = v.mask ? `masked ${(+v.mask[0]).toFixed(0)}&ndash;${(+v.mask[1]).toFixed(0)} s` : '';
+  $('#reply').innerHTML = `<div class="h mono"><b>${mn}</b><span>${cn}</span><span>${fr}</span>${mr?'<span>'+mr+'</span>':''}<span>${v.ok?'Correct':'Wrong'}</span></div><pre>${esc(v.text)}</pre>`;
+}
+function render() {
+  const q = D.qs[qi];
+  $('#qtext').textContent = q.q;
+  $('#qopts').innerHTML = q.choices.map(o => `<li class="${o===q.answer?'ans':''}">${esc(o)}${o===q.answer?' ✓':''}</li>`).join('');
+  document.querySelectorAll('#qtabs button').forEach((b, i) => b.setAttribute('aria-pressed', i === qi));
+  drawTL(); drawGrid(); drawReply();
+}
+$('#qtabs').innerHTML = D.qs.map((q, i) => `<button type="button">Question ${i+1} · answer ${q.pos.toLowerCase()}</button>`).join('');
+document.querySelectorAll('#qtabs button').forEach((b, i) => b.onclick = () => { qi = i; render(); });
+document.querySelectorAll('#stabs button').forEach(b => b.onclick = () => {
+  document.querySelectorAll('#stabs button').forEach(x => x.setAttribute('aria-pressed', x === b));
+  document.querySelectorAll('.gal .pane').forEach(p => p.hidden = p.dataset.s !== b.dataset.s);
+});
+render();
+(function () {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const g = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#%&*+=<>/';
+  document.querySelectorAll('.scr').forEach(el => { const t = el.dataset.t; let f = 0; const n = 22;
+    const id = setInterval(() => { el.textContent = [...t].map((ch, k) => f > n*(k+1)/t.length ? ch : g[Math.floor(Math.random()*g.length)]).join(''); if (++f > n) { el.textContent = t; clearInterval(id); } }, 45); });
+})();
+</script>
+</body>
+</html>
