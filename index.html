@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Avik Mitra — AI Researcher</title>
-<meta name="description" content="Avik Mitra — AI researcher working on interpretable language understanding, human–robot interaction and multimodal learning. MSc AI, University of Edinburgh.">
-<meta property="og:title" content="Avik Mitra — AI Researcher">
-<meta property="og:description" content="Interpretable language understanding, human–robot interaction, multimodal learning.">
+<title>Avik Mitra, AI researcher</title>
+<meta name="description" content="Avik Mitra, AI researcher. Interpretable language understanding, human-robot interaction and vision-language models. MSc Artificial Intelligence, University of Edinburgh.">
+<meta property="og:title" content="Avik Mitra, AI researcher">
+<meta property="og:description" content="Interpretable language understanding, human-robot interaction and vision-language models.">
 <meta property="og:url" content="https://avikmitra.github.io">
 <meta name="theme-color" content="#0A0A0A">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -117,7 +117,7 @@
   .more ul.proj { list-style: none; margin-top: .2rem; }
   .more ul.proj li { padding: .8rem 0; border-bottom: 1px solid #e2e2e2; }
   .more ul.proj li:last-child { border-bottom: 0; }
-  .more ul.proj b { font-weight: 700; color: var(--black); }
+  .more ul.proj .lab { display: block; font-family: var(--mono); font-size: .72rem; text-transform: uppercase; letter-spacing: .03em; color: var(--grey); margin-bottom: .2rem; }
   .hint { color: var(--grey); margin-bottom: 1rem; }
   .r .stats li, .r .proj li { padding-left: .9rem; margin: 0; }
   .r .proj li { padding-left: 0; }
@@ -223,22 +223,22 @@
     </div>
 
     <div class="cells">
-      <div class="cell"><span class="k mono">Role</span><span class="v">AI Researcher</span></div>
-      <div class="cell"><span class="k mono">Focus</span><span class="v">NLP · Robotics · Multimodal</span></div>
+      <div class="cell"><span class="k mono">Role</span><span class="v">AI researcher</span></div>
+      <div class="cell"><span class="k mono">Focus</span><span class="v">NLP · Robotics · Multimodal learning</span></div>
       <div class="cell"><span class="k mono">Based</span><span class="v">Edinburgh, UK <span class="mono" style="color:var(--grey)" id="clock"></span></span></div>
       <div class="cell inv"><span class="k mono">Status</span><span class="v">Open to PhD positions</span></div>
     </div>
 
-    <p class="lede">I work on making language and perception <mark>interpretable</mark>, so that machines can reason in the open and the people around them can follow.</p>
+    <p class="lede">Research on <mark>interpretable</mark> language understanding for robots, and on whether vision-language models use what they see.</p>
   </div>
 
   <section id="about">
     <div class="wrap">
       <div class="head"><span class="num">01</span><h2>About</h2></div>
       <div class="content">
-        <p class="big">MSc in Artificial Intelligence from the University of Edinburgh (2026, Merit, 70.1%). Before that, four years as a researcher at TCS Research &amp; Innovation building language and vision systems for robots that work alongside people.</p>
+        <p class="big">Avik Mitra completed an MSc in Artificial Intelligence at the University of Edinburgh in 2026, with Merit (70.1%). Before the MSc he spent 4 years as a researcher at TCS Research &amp; Innovation in Bengaluru, building language and vision systems for robots that operate alongside people.</p>
         <div class="body">
-          <p>My work sits between natural language processing, robotics and multimodal learning. I'm interested in systems that don't just act on what people say, but understand it in a way that can be inspected, questioned and trusted.</p>
+          <p>His research combines natural language processing, robotics and multimodal learning. The common question is whether a system's interpretation of an instruction or a scene can be inspected and checked by the people who use it.</p>
         </div>
       </div>
     </div>
@@ -249,10 +249,10 @@
       <div class="head"><span class="num">02</span><h2>Research interests</h2></div>
       <div class="content">
         <div class="grid4">
-          <div><span class="sw">I</span><h3>Interpretable language understanding</h3><p>Models whose reading of an instruction or preference can be traced and checked.</p></div>
-          <div><span class="sw">II</span><h3>Human–robot interaction</h3><p>Robots that interpret natural instructions and preferences, and behave legibly around people.</p></div>
-          <div><span class="sw">III</span><h3>Grounding in vision–language models</h3><p>Measuring whether models use what they see, in video and in scenes, rather than what they already know.</p></div>
-          <div><span class="sw">IV</span><h3>Embodied agents</h3><p>Turning what people say into structured tasks an agent can carry out.</p></div>
+          <div><span class="sw">I</span><h3>Interpretable language understanding</h3><p>Models whose reading of an instruction or a preference can be traced and checked.</p></div>
+          <div><span class="sw">II</span><h3>Human-robot interaction</h3><p>Robots that interpret spoken instructions and preferences, and whose behaviour people can predict.</p></div>
+          <div><span class="sw">III</span><h3>Grounding in vision-language models</h3><p>Measuring whether a model answers from the video or image it is given and not from what it already knows.</p></div>
+          <div><span class="sw">IV</span><h3>Embodied agents</h3><p>Converting what people say into structured tasks that an agent can carry out.</p></div>
         </div>
       </div>
     </div>
@@ -268,20 +268,21 @@
           <details class="r">
             <summary>
               <span class="yr mono">2026</span>
-              <div><h3>First See, Then Answer: Separating video grounding from language priors</h3><p class="meta">MSc dissertation · Supervised by Dr Laura Sevilla-Lara</p></div>
+              <div><h3>First See, Then Answer: Separating video grounding from language priors, and getting the model to watch</h3><p class="meta">MSc dissertation · Supervised by Dr Laura Sevilla-Lara</p></div>
               <div class="right mono"><span class="tag inv">Edinburgh · MSc</span></div>
               <span class="pm" aria-hidden="true"></span>
             </summary>
             <div class="more">
               <div class="txt">
-                <p>Vision–language models are reported to understand the order of events in video. I tested whether they actually watch. On a test bed built from the COIN instructional-video dataset, every question was also asked with no frames attached, which measures what a model can get right from language alone. The difference between the two, not raw accuracy, is the share that comes from the video.</p>
-                <p>Three models were compared (SmolVLM-2B, Qwen3-VL-4B, Gemini 3.1 Flash Lite) across four experiments, including frame ablation and a test of the "lost in the middle" hypothesis for video.</p>
+                <p>Vision-language models are reported to answer questions about the order of events in a video. The dissertation tested how much of that ability comes from the video and how much comes from the wording of the question.</p>
+                <p>A test bed was built on the COIN instructional-video dataset, and every question was asked a second time with no frames attached. The accuracy reached without frames measures what a model can answer from language alone. The difference between the two runs measures the share that comes from the video.</p>
+                <p>SmolVLM-2B, Qwen3-VL-4B and Gemini 3.1 Flash Lite were evaluated on identical frames and prompts.</p>
                 <ul class="stats">
-                  <li><b>0.24–0.80</b><span>Accuracy reachable with no video at all</span></li>
-                  <li><b>3–6×</b><span>Overstatement of grounding when timestamps are in the prompt</span></li>
-                  <li><b>+0.052</b><span>Gain from letting the model choose its own frames (p = 0.003)</span></li>
+                  <li><b>0.24&ndash;0.80</b><span>Accuracy reached with no frames attached, depending on model and task</span></li>
+                  <li><b>3&ndash;6×</b><span>Factor by which timestamps in the prompt overstate temporal grounding</span></li>
+                  <li><b>+0.052</b><span>Accuracy gain when Qwen3-VL-4B chose its own 8 frames, over 8 sampled uniformly (p = 0.003)</span></li>
                 </ul>
-                <p style="margin-top:1rem">The most accurate model used the video least, and the apparent mid-video accuracy dip was reproduced with no frames at all, so it comes from the questions rather than the video.</p>
+                <p style="margin-top:1rem">On questions without timestamps, Gemini 3.1 Flash Lite scored highest and gained least from the video. Accuracy dipped for steps in the middle of a video, and the same dip appeared when the questions were asked with no frames attached.</p>
               </div>
             </div>
           </details>
@@ -295,12 +296,12 @@
             </summary>
             <div class="more">
               <div class="txt">
-                <p>Escort robots usually assume the person behind them keeps up. In a crowded space they often don't. We built a system that lets a robot recognise the person it is escorting among other people and tell, in real time, whether they are following, lagging or stopping, using a single camera and no wearables.</p>
-                <p>We collected and annotated EscortE, a new dataset of 359 video sequences from 29 subjects in a shopping mall, and proposed one network that does person re-identification and action detection together on top of a YOLOS vision transformer.</p>
+                <p>Escort robots in public spaces generally assume that the person being escorted will keep up. In a crowd, that person may fall behind, be blocked by other people or stop.</p>
+                <p>A single-camera system was developed that identifies the escorted person among other people and classifies their movement as following, lagging or stopping in real time, with no wearable sensors. One network performs person re-identification and action detection together, built on the YOLOS vision transformer. A new dataset, EscortE, was recorded and annotated for the work, with 359 video sequences of 29 subjects in a shopping mall.</p>
                 <ul class="stats">
-                  <li><b>78.1</b><span>Precision of the joint system, vs 40.9 for the best baseline</span></li>
-                  <li><b>90.4</b><span>Re-identification precision, vs 65.9 for CLIP-ReID</span></li>
-                  <li><b>~10×</b><span>Faster than the closest baseline (6 s vs 62 s)</span></li>
+                  <li><b>78.1</b><span>Precision of the joint system, against 40.9 for the best baseline</span></li>
+                  <li><b>90.4</b><span>Re-identification precision, against 65.9 for CLIP-ReID</span></li>
+                  <li><b>~10×</b><span>Faster inference than the closest baseline, at 6 s against 62 s</span></li>
                 </ul>
               </div>
               <div class="side mono"><a class="btn" href="https://ieeexplore.ieee.org/document/11217845" target="_blank" rel="noopener">Paper ↗</a></div>
@@ -316,12 +317,12 @@
             </summary>
             <div class="more">
               <div class="txt">
-                <p>"Pick up the mug and the bowl from the table and put them in the fridge" contains several tasks that share objects and refer back to each other. tagE turns instructions like this into a structured list of tasks the robot can perform, each with its arguments, and maps every object onto the robot's object-detector vocabulary.</p>
-                <p>It uses a BERT encoder with a nested decoder: an outer decoder generates tasks and an inner one generates each task's arguments, which handles shared arguments and co-reference that sequence-labelling models cannot. We also built a new annotated instruction dataset for the task.</p>
+                <p>An instruction such as "pick up the mug and the brown bowl from the wooden table" contains 2 tasks that share a verb and an object. tagE converts instructions of this kind into a list of tasks, each with its arguments, and maps each object onto the vocabulary of the robot's object detector.</p>
+                <p>The model uses a BERT encoder and a nested decoder. The outer decoder generates the sequence of tasks, and the inner decoder generates the arguments of each task. The nested structure allows one argument to be shared by several tasks and allows co-reference to be resolved. A sequence-labelling model assigns each token a single label, so it cannot share an argument between tasks. A new annotated instruction dataset was built for the task.</p>
                 <ul class="stats">
-                  <li><b>0.82</b><span>F1 on task and argument extraction, vs 0.74 for T5</span></li>
-                  <li><b>0.69</b><span>F1 including object grounding, vs 0.67 for T5</span></li>
-                  <li><b>108 ms</b><span>Inference time, vs 0.6–2 s for T5</span></li>
+                  <li><b>0.82</b><span>F1 on task and argument extraction, against 0.74 for T5</span></li>
+                  <li><b>0.69</b><span>F1 with object grounding included, against 0.67 for T5</span></li>
+                  <li><b>108 ms</b><span>Inference time per instruction, against 627&ndash;2029 ms for T5</span></li>
                 </ul>
               </div>
               <div class="side mono"><a class="btn" href="https://aclanthology.org/2023.findings-emnlp.593/" target="_blank" rel="noopener">Paper ↗</a><a class="btn" href="https://github.com/csarkar/tagE" target="_blank" rel="noopener">Code ↗</a></div>
@@ -338,7 +339,7 @@
               <div class="right mono"><span class="tag">Filed · India</span></div>
               <span class="pm" aria-hidden="true"></span>
             </summary>
-            <div class="more"><div class="txt"><p>Covers the escortee-aware robot escorting system behind the RO-MAN 2025 paper: identifying the person being escorted and adapting the robot's motion to whether they are following, lagging or stopping.</p></div></div>
+            <div class="more"><div class="txt"><p>The patent covers the escort system described in the RO-MAN 2025 paper. In that system the robot identifies the person being escorted and adjusts its motion according to whether that person is following, lagging or stopping.</p></div></div>
           </details>
           <details class="r">
             <summary>
@@ -347,7 +348,7 @@
               <div class="right mono"><span class="tag">Published · India</span></div>
               <span class="pm" aria-hidden="true"></span>
             </summary>
-            <div class="more"><div class="txt"><p>Covers the tagE approach to extracting grounded tasks and arguments from complex natural-language instructions for robots.</p><p class="mono" style="color:var(--grey);margin-top:.8rem">Application No. 202321036691</p></div></div>
+            <div class="more"><div class="txt"><p>The patent covers the tagE method for extracting tasks and their arguments from complex natural-language instructions. Each argument is mapped onto the robot's object vocabulary.</p><p class="mono" style="color:var(--grey);margin-top:.8rem">Application No. 202321036691</p></div></div>
           </details>
         </div>
       </div>
@@ -361,42 +362,42 @@
         <div class="rows">
           <details class="r">
             <summary>
-              <span class="yr mono">2021–25</span>
-              <div><h3>Researcher, TCS Research &amp; Innovation</h3><p class="meta">Bengaluru, India · Human–robot interaction</p></div>
+              <span class="yr mono">2021&ndash;25</span>
+              <div><h3>Researcher, TCS Research &amp; Innovation</h3><p class="meta">Bengaluru, India · Human-robot interaction</p></div>
               <div class="right mono"><span class="tag inv">Research</span></div>
               <span class="pm" aria-hidden="true"></span>
             </summary>
             <div class="more"><div class="txt">
               <ul class="proj">
-                <li><b>Preference comprehension.</b> Small LLMs with QLoRA fine-tuning to understand user preferences, both simple likes and dislikes and conditional ones.</li>
-                <li><b>tagE.</b> Natural-language understanding that turns instructions into structured robot tasks, plus the household-instruction dataset behind it.</li>
-                <li><b>Robot escort monitoring.</b> A lightweight vision system that tracks the person being escorted and recognises their actions, including the data collection protocol and annotation.</li>
-                <li><b>Scene graph generation.</b> A modified Mask R-CNN retrained on AI2-THOR to produce scene graphs from still images.</li>
-                <li><b>Also.</b> Dataset building and statistical analysis, peer review for conferences, and co-inventor on two patents.</li>
+                <li><span class="lab">Preference comprehension</span>User preferences, both simple likes and dislikes and preferences that depend on a condition, were interpreted with small LLMs fine-tuned using QLoRA.</li>
+                <li><span class="lab">tagE</span>A natural-language understanding module that converts instructions into structured robot tasks, together with the household-instruction dataset used to train it.</li>
+                <li><span class="lab">Robot escort monitoring</span>A lightweight vision system that tracks the person being escorted and recognises their actions. The video collection protocol and the annotation were also part of this work.</li>
+                <li><span class="lab">Scene graph generation</span>Scene graphs were generated from still images with a modified Mask R-CNN, retrained on images from the AI2-THOR simulator.</li>
+                <li><span class="lab">Other</span>Dataset construction and statistical analysis, peer review for conferences, and co-invention of 2 patents.</li>
               </ul>
             </div></div>
           </details>
           <details class="r">
             <summary>
-              <span class="yr mono">2025–26</span>
+              <span class="yr mono">2025&ndash;26</span>
               <div><h3>MSc Artificial Intelligence, University of Edinburgh</h3><p class="meta">Merit · <b>70.1%</b> overall</p></div>
               <div class="right mono"><span class="tag">Education</span></div>
               <span class="pm" aria-hidden="true"></span>
             </summary>
             <div class="more"><div class="txt">
-              <p>Computer Vision (80%), Advanced Robotics, Machine Learning Practical, Machine Learning Systems, Applied Machine Learning.</p>
-              <p>Dissertation on whether video–language models ground their answers in the video, supervised by Dr Laura Sevilla-Lara.</p>
+              <p>Courses included Computer Vision, Advanced Robotics, Machine Learning Practical, Machine Learning Systems and Applied Machine Learning. The highest course mark was 80%, in Computer Vision.</p>
+              <p>The dissertation tested whether vision-language models use the video when answering questions about the order of events. It was supervised by Dr Laura Sevilla-Lara.</p>
             </div></div>
           </details>
           <details class="r">
             <summary>
-              <span class="yr mono">2017–21</span>
+              <span class="yr mono">2017&ndash;21</span>
               <div><h3>B.Tech Computer Science &amp; Engineering, Vellore Institute of Technology</h3><p class="meta">CGPA 9.0 / 10</p></div>
               <div class="right mono"><span class="tag">Education</span></div>
               <span class="pm" aria-hidden="true"></span>
             </summary>
             <div class="more"><div class="txt">
-              <p>Capstone: a CNN-based face-mask detection system for gate access.</p>
+              <p>The capstone project was a face-mask detection system for gate access, built on a convolutional neural network.</p>
             </div></div>
           </details>
         </div>
@@ -424,7 +425,7 @@
             <a href="https://www.linkedin.com/in/avikmitra1998/" target="_blank" rel="noopener"><span>LinkedIn</span><span>↗</span></a>
             <a href="https://github.com/AvikMitra" target="_blank" rel="noopener"><span>GitHub</span><span>↗</span></a>
           </div>
-          <div class="pic"><img src="img/avatar.png" alt="Pixel-art avatar of Avik" width="512" height="512" loading="lazy"></div>
+          <div class="pic"><img src="img/avatar.png" alt="Pixel-art avatar of Avik Mitra" width="512" height="512" loading="lazy"></div>
         </div>
       </div>
     </div>
