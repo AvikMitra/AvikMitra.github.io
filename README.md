@@ -5,7 +5,8 @@ Source for my personal website, published with GitHub Pages at [avikmitra.github
 ## Structure
 
 - `index.html`: the main page, with its styles and scripts in the same file
-- `demos.html`: the interactive demo from the MSc dissertation; the model replies it shows are stored in the file
+- `demo-msc.html`: the interactive demo from the MSc dissertation; the model replies it shows are stored in the file
+- `demos.html`: redirects to `demo-msc.html`, so links to the old address keep working
 - `demo-tage.html` and `demo-escort.html`: interactive demos of the 2 papers, built from the examples and results published in them
 - `img/`: the portrait and the pixel-art avatar
 - `img/demo/`: the figures on the demo pages and their link preview images
