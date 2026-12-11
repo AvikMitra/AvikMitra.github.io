@@ -6,8 +6,9 @@ Source for my personal website, published with GitHub Pages at [avikmitra.github
 
 - `index.html`: the main page, with its styles and scripts in the same file
 - `demos.html`: the interactive demo from the MSc dissertation; the model replies it shows are stored in the file
+- `demo-tage.html` and `demo-escort.html`: interactive demos of the 2 papers, built from the examples and results published in them
 - `img/`: the portrait and the pixel-art avatar
-- `img/demo/`: the figures on the demo page
+- `img/demo/`: the figures on the demo pages and their link preview images
 - `files/Avik_Mitra_CV.pdf`: the CV linked from the site
 - `.nojekyll`: tells GitHub Pages to serve the files as they are, without a Jekyll build
 

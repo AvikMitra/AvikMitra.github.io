@@ -242,6 +242,11 @@
   figure.fig figcaption b { font-family: var(--mono); font-weight: 500; font-size: .75rem; text-transform: uppercase; margin-right: .6rem; }
   .gal .pane[hidden] { display: none; }
   @media (max-width: 760px) { .grid thead th { font-size: .6rem; padding: .5rem .35rem; } .grid td, .grid th { padding: .5rem .4rem; } .cell .a { font-size: .72rem; } .grid tbody th { font-size: .8rem; } }
+  .dnav { display: flex; flex-wrap: wrap; border: var(--line); width: fit-content; margin-top: 2rem; }
+  .dnav a { padding: .75rem 1.05rem; border-right: var(--line); }
+  .dnav a:last-child { border-right: 0; }
+  .dnav a:hover { background: #eee; }
+  .dnav a.on { background: var(--black); color: var(--white); }
 </style>
 </head>
 <body>
@@ -265,6 +270,7 @@
       <p>Material from my MSc dissertation that did not fit in the write-up. Everything here comes from one instructional video in the COIN dataset: a 3 minute 38 second recording of chocolate eggs being made, annotated with 6 steps.</p>
       <p>The dissertation asked whether vision-language models use the video when they answer questions about the order of events, or answer from what they already know about how such tasks go. The demo below shows that question on a single item.</p>
     </div>
+    <nav class="dnav mono" aria-label="Demos"><a class="on" href="demos.html" aria-current="page">MSc dissertation</a><a href="demo-tage.html">tagE</a><a href="demo-escort.html">Escort robot</a></nav>
   </div>
 
   <section id="ask">
